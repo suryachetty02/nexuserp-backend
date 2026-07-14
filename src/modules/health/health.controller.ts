@@ -1,0 +1,12 @@
+import { Request, Response } from "express";
+import healthService from "./health.service";
+
+class HealthController {
+  public getHealthStatus(req: Request, res: Response): void {
+    const response = healthService.getHealthStatus();
+
+    res.status(200).json(response);
+  }
+}
+
+export default new HealthController();
